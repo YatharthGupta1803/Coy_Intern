@@ -2,6 +2,25 @@
 
 A mobile-first Next.js prototype for **Coy**, built with React, Next.js App Router, Tailwind CSS, and JSON file persistence.
 
+## Getting Started
+
+1. Clone the repository and enter the project folder:
+   ```bash
+   git clone https://github.com/YatharthGupta1803/Coy_Intern.git
+   cd Coy_Intern
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open `http://localhost:3000` in your browser (or `http://localhost:3000/styleguide` for the component library).
+
+---
+
 ## Problems I Identified
 
 ### 1. The SMS can easily be overlooked
@@ -35,14 +54,3 @@ If my number is leaked, strangers could add me. A toxic ex could also keep addin
 - If there's no match or voluntary reveal, the chat closes without revealing anyone, and the sender can't add that person again.
 
 **Why it's required:** It stops one anonymous conversation from running for months, which limits the emotional investment a prankster can build. It can't prevent pranks entirely.
-
----
-
-## Getting Started
-
-```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser (and `/styleguide` for the component library).

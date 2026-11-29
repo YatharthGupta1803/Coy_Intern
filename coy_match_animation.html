@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coy — Match Animation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E94C89',
+        'on-primary': '#111111',
+        'primary-soft': '#FCE7F0',
+        'on-primary-soft': '#8F1144',
+        'lilac': '#ECE2FA',
+        'on-lilac': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-container': '#F5F3F8',
+        'surface-container-high': '#EAE6F2',
+        'on-surface-variant': '#5C5866',
+        'outline': '#111111',
+        'outline-variant': '#E6E3EC',
+        'ink': '#111111',
+        'muted': '#64606E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'scrim': '#111111',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'card-snap': '240ms',
+        'card-dismiss': '280ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-snap': '0ms',
+        'card-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'card-snap': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-dismiss': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .coy-shadow-card { box-shadow: 3px 4px 0 #111111; }
+    .coy-shadow-btn { box-shadow: 0 3px 0 #111111; }
+    .coy-shadow-pill { box-shadow: 0 2px 0 #111111; }
+    .coy-shadow-btn:active, .coy-shadow-pill:active {
+      box-shadow: none;
+      transform: translateY(2px);
+    }
+
+    @keyframes cardSlideLeft {
+      0% { opacity: 0; transform: translateX(-90px) rotate(-18deg) scale(0.88); }
+      70% { opacity: 1; transform: translateX(6px) rotate(-5deg) scale(1.02); }
+      100% { opacity: 1; transform: translateX(0) rotate(-7deg) scale(1); }
+    }
+    @keyframes cardSlideRight {
+      0% { opacity: 0; transform: translateX(90px) rotate(18deg) scale(0.88); }
+      70% { opacity: 1; transform: translateX(-6px) rotate(5deg) scale(1.02); }
+      100% { opacity: 1; transform: translateX(0) rotate(7deg) scale(1); }
+    }
+    @keyframes badgePop {
+      0% { opacity: 0; transform: scale(0) rotate(-20deg); }
+      65% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes riseFade {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popBurst {
+      0% { opacity: 0; transform: scale(0) translateY(8px); }
+      55% { opacity: 1; transform: scale(1.15) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .anim-play .anim-card-left {
+      animation: cardSlideLeft 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .anim-play .anim-card-right {
+      animation: cardSlideRight 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
+    }
+    .anim-play .anim-badge {
+      animation: badgePop 360ms cubic-bezier(0.2, 0.85, 0.25, 1) 280ms both;
+    }
+    .anim-play .anim-burst-1 {
+      animation: popBurst 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 320ms both;
+    }
+    .anim-play .anim-burst-2 {
+      animation: popBurst 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 380ms both;
+    }
+    .anim-play .anim-burst-3 {
+      animation: popBurst 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 420ms both;
+    }
+    .anim-play .anim-copy {
+      animation: riseFade 320ms ease-out 440ms both;
+    }
+    .anim-play .anim-actions {
+      animation: riseFade 320ms ease-out 580ms both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-play * {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div id="match-stage" class="anim-play min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between bg-surface px-page-margin pt-gutter-lg pb-gutter-xl relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Close + Replay Trigger -->
+    <header class="flex items-center justify-between z-20">
+      <button id="close-btn" data-component-id="button-icon-close" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close match celebration" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface border-2 border-outline coy-shadow-pill transition-transform duration-press ease-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+
+      <span class="inline-flex items-baseline">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-on-surface">coy</span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">.</span>
+      </span>
+
+      <button id="replay-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-full px-gutter-md py-gutter-xs coy-shadow-pill transition-transform duration-press ease-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Replay</span>
+      </button>
+    </header>
+
+    <!-- Centerpiece: Converging Dual-Card Match Stage -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-xl py-gutter-lg z-10">
+
+      <!-- Stage 1 & 2: Two Tactile Portrait Cards + Central Heart Stamp + Geometric Bursts -->
+      <div class="relative w-full max-w-[336px] h-[276px] bg-lilac border-2 border-outline rounded-xl coy-shadow-card flex items-center justify-center overflow-visible">
+
+        <!-- Geometric Neo-Brutalist Sparkle Bursts (pure SVG transform/opacity) -->
+        <svg class="anim-burst-1 absolute -top-2 left-6 w-7 h-7 text-primary pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"></path>
+        </svg>
+        <svg class="anim-burst-2 absolute top-2 right-5 w-5 h-5 text-surface pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="#111111" stroke-width="2"></circle>
+        </svg>
+        <svg class="anim-burst-3 absolute bottom-2 left-10 w-6 h-6 text-primary pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="6" stroke="#111111" stroke-width="2"></circle>
+        </svg>
+
+        <!-- Left Card: You -->
+        <div class="anim-card-left absolute left-2 top-3 w-[156px] bg-surface border-2 border-outline rounded-xl coy-shadow-card overflow-hidden">
+          <div class="aspect-[3/3.6] bg-surface-container overflow-hidden border-b-2 border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBD6CKHc2IoRfzmk9iNcOHYujYBgS3WIMzkbagpj8f70ZhbVFvfK7h5rj50C5e919ax9Su5iNkA-6F6dzZCCy3rXx7qzL3jhyURhmJ05eZwu5m4YOrhkV7Ek4YwgmuvNq5dDaDi2In4zsPy1HGZNhEU-QsrdLMqaSg0KArSuAwKgbQml9eYffebYFBnw4e3DYh9VASyQJI6k4TXfdRJMtTOraeST6dGxw3kIh5skkLQRJIb9i62225T2_m1" alt="Your profile photo" class="w-full h-full object-cover">
+          </div>
+          <div class="px-gutter-md py-gutter-xs flex items-center justify-between bg-surface">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">You</span>
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Right Card: Match -->
+        <div class="anim-card-right absolute right-2 top-6 w-[156px] bg-surface border-2 border-outline rounded-xl coy-shadow-card overflow-hidden">
+          <div class="aspect-[3/3.6] bg-surface-container overflow-hidden border-b-2 border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrALHsCcnmqkOTidrLq3ShCOBFQESiXflB-i-m6OWHLS9mRyntQ9yyDZNRwf0dx9chZuys8Z-iVjuWRT0y1YHQJAOrQZy63I-XtwY334qkJmfZBhpkIJcxg-EgD4We8zNoYsW4rkmuxEnVelnFQHVXye0sd_72alLHkuwvumvlbuqXmniENYUtroGc5hyBWH95KW44pee08HaMSZS1zZY7A0uVtOMTzp5cXEzSOIbl8OiEwhg_IRBrau" alt="Ananya&#39;s profile photo" class="w-full h-full object-cover">
+          </div>
+          <div class="px-gutter-md py-gutter-xs flex items-center justify-between bg-surface">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ananya</span>
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Central Popping Heart Badge -->
+        <div class="anim-badge relative z-20 inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary text-on-primary border-2 border-outline coy-shadow-btn">
+          <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </div>
+      </div>
+
+      <!-- Stage 3: Match Headline & Context Card -->
+      <div class="anim-copy flex flex-col items-center text-center gap-gutter-sm max-w-xs">
+        <span class="inline-flex items-center gap-gutter-xs bg-surface text-on-surface border-2 border-outline rounded-full px-gutter-md py-gutter-xs coy-shadow-pill">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Mutual crush unlocked</span>
+        </span>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          <span>It&#39;s a match</span><span class="text-primary">.</span>
+        </h1>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          You and Ananya both added each other. Your crush is now open in Chats.
+        </p>
+      </div>
+
+    </main>
+
+    <!-- Stage 4: Quick Icebreaker & Primary Actions -->
+    <footer class="anim-actions flex flex-col gap-gutter-md z-20">
+      <!-- Quick Icebreaker Card -->
+      <div class="bg-surface border-2 border-outline rounded-xl p-gutter-md coy-shadow-card flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted">Break the ice</span>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="icebreaker-chip inline-flex items-center bg-surface-container hover:bg-surface-container-high text-on-surface border-2 border-transparent rounded-full px-gutter-md py-gutter-xs transition-colors duration-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Espresso bar tomorrow?</span>
+          </button>
+          <button type="button" class="icebreaker-chip inline-flex items-center bg-surface-container hover:bg-surface-container-high text-on-surface border-2 border-transparent rounded-full px-gutter-md py-gutter-xs transition-colors duration-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Love the 35mm shots</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary & Secondary Pill CTAs -->
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="send-msg-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary border-2 border-outline rounded-full px-gutter-xl py-gutter-md coy-shadow-btn transition-transform duration-press ease-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Say hi in Chats</span>
+        </button>
+
+        <button id="keep-swiping-btn" data-component-id="button-secondary-full" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center bg-surface text-on-surface border-2 border-outline rounded-full px-gutter-xl py-gutter-sm coy-shadow-pill transition-transform duration-press ease-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Keep discovering</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById("match-stage");
+      const replayBtn = document.getElementById("replay-btn");
+      const chips = document.querySelectorAll(".icebreaker-chip");
+      const sendBtn = document.getElementById("send-msg-btn");
+
+      replayBtn.addEventListener("click", function () {
+        stage.classList.remove("anim-play");
+        void stage.offsetWidth;
+        stage.classList.add("anim-play");
+      });
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) {
+            c.className = "icebreaker-chip inline-flex items-center bg-surface-container hover:bg-surface-container-high text-on-surface border-2 border-transparent rounded-full px-gutter-md py-gutter-xs transition-colors duration-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+          });
+          chip.className = "icebreaker-chip inline-flex items-center bg-lilac text-on-lilac border-2 border-outline rounded-full px-gutter-md py-gutter-xs coy-shadow-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+          sendBtn.querySelector("span:last-child").textContent = "Send \"" + chip.textContent.trim() + "\"";
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

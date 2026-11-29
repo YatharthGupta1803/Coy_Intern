@@ -1,26 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap');
 @import "tailwindcss";
+@import "../styles/token.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── Map design tokens → Tailwind theme ────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colours */
+  --color-pink: var(--pink);
+  --color-pink-deep: var(--pink-deep);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-slate: var(--slate);
+  --color-dash: var(--dash);
+  --color-line: var(--line);
+  --color-mist: var(--mist);
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
+  --color-blush: var(--blush);
+  --color-sky: var(--sky);
+
+  /* Font family */
+  --font-sans: var(--font);
+
+  /* Spacing */
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+
+  /* Radii */
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+  --radius-pill: var(--radius-pill);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ──────────────────────────────────────────────────── */
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-body);
+}
+
+/* ── Focus rings ───────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Match Celebration Animations ─────────────────────────── */
+@keyframes cardSlideLeft {
+  0% { opacity: 0; transform: translateX(-90px) rotate(-18deg) scale(0.88); }
+  70% { opacity: 1; transform: translateX(6px) rotate(-5deg) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) rotate(-7deg) scale(1); }
+}
+
+@keyframes cardSlideRight {
+  0% { opacity: 0; transform: translateX(90px) rotate(18deg) scale(0.88); }
+  70% { opacity: 1; transform: translateX(-6px) rotate(5deg) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) rotate(7deg) scale(1); }
+}
+
+@keyframes badgePop {
+  0% { opacity: 0; transform: scale(0) rotate(-20deg); }
+  65% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes riseFade {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popBurst {
+  0% { opacity: 0; transform: scale(0) translateY(8px); }
+  55% { opacity: 1; transform: scale(1.15) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.anim-play .anim-card-left {
+  animation: cardSlideLeft 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.anim-play .anim-card-right {
+  animation: cardSlideRight 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
+}
+
+.anim-play .anim-badge {
+  animation: badgePop 360ms cubic-bezier(0.2, 0.85, 0.25, 1) 280ms both;
+}
+
+.anim-play .anim-burst-1 {
+  animation: popBurst 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 320ms both;
+}
+
+.anim-play .anim-burst-2 {
+  animation: popBurst 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 380ms both;
+}
+
+.anim-play .anim-burst-3 {
+  animation: popBurst 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 420ms both;
+}
+
+.anim-play .anim-copy {
+  animation: riseFade 320ms ease-out 440ms both;
+}
+
+.anim-play .anim-actions {
+  animation: riseFade 320ms ease-out 580ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-play * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

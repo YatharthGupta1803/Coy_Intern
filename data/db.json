@@ -1,0 +1,52 @@
+{
+  "user": {
+    "id": "user_1",
+    "name": "User",
+    "email": "user@coy.app",
+    "avatar": null,
+    "createdAt": "2026-11-29T00:00:00.000Z"
+  },
+  "items": [],
+  "swipes": [
+    {
+      "profileId": "p001",
+      "action": "pass",
+      "timestamp": "2026-11-28T23:53:31.953Z"
+    },
+    {
+      "profileId": "p002",
+      "action": "pass",
+      "timestamp": "2026-11-28T23:53:32.919Z"
+    },
+    {
+      "profileId": "p003",
+      "action": "like",
+      "timestamp": "2026-11-28T23:53:34.186Z"
+    },
+    {
+      "profileId": "p004",
+      "action": "pass",
+      "timestamp": "2026-11-28T23:53:36.806Z"
+    },
+    {
+      "profileId": "p005",
+      "action": "like",
+      "timestamp": "2026-11-28T23:53:37.821Z"
+    },
+    {
+      "profileId": "p006",
+      "action": "like",
+      "timestamp": "2026-11-28T23:54:42.769Z"
+    },
+    {
+      "profileId": "p007",
+      "action": "pass",
+      "timestamp": "2026-11-28T23:54:43.668Z"
+    },
+    {
+      "profileId": "p008",
+      "action": "like",
+      "timestamp": "2026-11-28T23:54:44.502Z"
+    }
+  ]
+}

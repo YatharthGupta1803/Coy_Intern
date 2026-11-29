@@ -1,0 +1,45 @@
+:root {
+    --pink: #FF3D81;
+    --pink-deep: #D81E63;
+    --ink: #16121D;
+    --paper: #FFFFFF;
+    --slate: #6D6979;
+    --dash: #CFCADB;
+    --line: #EBE9F2;
+    --mist: #F6F4F9;
+    --lavender: #E7E0FF;
+    --peach: #FFE1CF;
+    --blush: #FFE4EE;
+    --sky: #D7ECFF;
+    --font: 'Bricolage Grotesque', sans-serif;
+
+    /* font shorthand: weight size/line-height family */
+    --text-display: 800 40px/44px var(--font);
+    --text-h1: 800 32px/36px var(--font);
+    --text-h2: 800 24px/26px var(--font);
+    --text-h3: 800 19px/24px var(--font);
+    --text-title: 700 16px/22px var(--font);
+    --text-strong: 600 15px/20px var(--font);
+    --text-body: 500 14px/20px var(--font);
+    --text-button: 700 14px/20px var(--font);
+    --text-small: 700 12px/16px var(--font);
+    --tracking-heading: -0.02em;
+    --tracking-h3: -0.01em;
+    --tracking-caps: 0.06em;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --radius-card: 28px;
+    --radius-panel: 18px;
+    --radius-pill: 999px;
+    --border: 2px solid var(--ink);
+    --shadow-card: 5px 5px 0 var(--ink);
+    --shadow-button: 3px 3px 0 var(--ink);
+    --shadow-small: 2px 2px 0 var(--ink);
+    --column: 440px;
+}

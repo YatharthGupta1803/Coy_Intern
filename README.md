@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coy_Intern
+
+A mobile-first Next.js prototype for **Coy**, built with React, Next.js App Router, Tailwind CSS, and JSON file persistence.
+
+## Problems I Identified
+
+### 1. The SMS can easily be overlooked
+A text saying someone likes you may be ignored or mistaken for spam. If the recipient doesn't trust it, they may never open Coy.
+
+### 2. Pranks can cause emotional harm
+Someone from my college or workplace who dislikes me could add me as a crush. Knowing a lot about me, they could build an emotional connection while staying anonymous, then ghost me and leave me hurt.
+
+### 3. Unwanted people can repeatedly reach me
+If my number is leaked, strangers could add me. A toxic ex could also keep adding me and sending notes.
+
+---
+
+## Suggested Core Features
+
+### Feature 1: Trusted Invites and Recipient Controls
+*Addresses problems 1 and 3*
+
+- Keep the first SMS neutral, point it to Coy's official website, and offer WhatsApp updates after the person opts in.
+- Let people choose who can add them, such as anyone or only verified members of their college or workplace.
+- Limit how many crushes a person can add, and how many new invites and notes someone can receive each month.
+- Allow people to block a sender without learning their identity, or opt out of Coy entirely.
+
+**Why it's required:** People need to trust the invitation before they respond, and they need control over who can reach them.
+
+### Feature 2: Time-Limited Crushes
+*Addresses problem 2, and limits how long unwanted contact in problem 3 can last*
+
+- Anonymous conversations last 7 days, with one 7-day extension if both agree.
+- Before time runs out, the sender can choose to reveal their identity and confess, or let the crush expire.
+- If there's no match or voluntary reveal, the chat closes without revealing anyone, and the sender can't add that person again.
+
+**Why it's required:** It stops one anonymous conversation from running for months, which limits the emotional investment a prankster can build. It can't prevent pranks entirely.
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open `http://localhost:3000` in your browser (and `/styleguide` for the component library).

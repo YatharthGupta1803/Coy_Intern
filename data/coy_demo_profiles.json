@@ -1,0 +1,546 @@
+{
+  "dataset_name": "Coy Discover Demo Profiles",
+  "description": "30 sample profiles for populating the Coy Discover UI using local profile pictures.",
+  "profiles": [
+    {
+      "id": "p001",
+      "name": "Aditya",
+      "place": "Bengaluru, India",
+      "hobbies": [
+        "Coffee brewing",
+        "Badminton",
+        "Sci-fi books"
+      ],
+      "age": 23,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/aditya"
+      ],
+      "bio": "Always hunting for third-wave pour-overs and weekend badminton courts.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p002",
+      "name": "Alia",
+      "place": "Mumbai, India",
+      "hobbies": [
+        "Cafe hopping",
+        "35mm film photography",
+        "Indie music"
+      ],
+      "age": 22,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/alia"
+      ],
+      "bio": "Bandra walks with a film camera and a playlist for every mood.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p003",
+      "name": "Anika",
+      "place": "Chandigarh, India",
+      "hobbies": [
+        "Fitness",
+        "Punjabi music",
+        "Volunteering"
+      ],
+      "age": 22,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/anika"
+      ],
+      "bio": "Morning runs at Sukhna Lake followed by too much cold coffee.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p004",
+      "name": "Arjun",
+      "place": "Hyderabad, India",
+      "hobbies": [
+        "Running",
+        "Chess",
+        "Live music"
+      ],
+      "age": 24,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/arjun"
+      ],
+      "bio": "Up for blitz chess, Sunday 10Ks, and late-night biryani.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p005",
+      "name": "Claire",
+      "place": "London, UK",
+      "hobbies": [
+        "Indie bookstores",
+        "Matcha runs",
+        "Sketching"
+      ],
+      "age": 23,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/claire"
+      ],
+      "bio": "Always carrying a sketchbook and looking for the best oat matcha.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p006",
+      "name": "Dev",
+      "place": "Delhi, India",
+      "hobbies": [
+        "Street photography",
+        "Cycling",
+        "Street food"
+      ],
+      "age": 23,
+      "verified": false,
+      "photos": [
+        "/api/profile-pictures/dev"
+      ],
+      "bio": "Old Delhi food trails on Sunday mornings and golden-hour portraits.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p007",
+      "name": "Diya",
+      "place": "Pune, India",
+      "hobbies": [
+        "Pottery",
+        "Swimming",
+        "Podcasts"
+      ],
+      "age": 21,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/diya"
+      ],
+      "bio": "Making slightly crooked ceramic mugs and listening to design podcasts.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p008",
+      "name": "Elena",
+      "place": "Toronto, Canada",
+      "hobbies": [
+        "Hiking",
+        "Baking",
+        "Lo-fi and jazz"
+      ],
+      "age": 24,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/elena"
+      ],
+      "bio": "Sourdough experiments on weekends and trail hikes whenever it's sunny.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p009",
+      "name": "Ethan",
+      "place": "New York, USA",
+      "hobbies": [
+        "Vinyl hunting",
+        "Coffee",
+        "Basketball"
+      ],
+      "age": 25,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/ethan"
+      ],
+      "bio": "Pickup games after work and digging through used record bins.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p010",
+      "name": "Isha",
+      "place": "Jaipur, India",
+      "hobbies": [
+        "Classical dance",
+        "Travel journaling",
+        "Tea tasting"
+      ],
+      "age": 21,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/isha"
+      ],
+      "bio": "Collecting postcards, masala chai spots, and quiet rooftop sunsets.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p011",
+      "name": "Kavya",
+      "place": "Kochi, India",
+      "hobbies": [
+        "Beach walks",
+        "Watercolour",
+        "Reading"
+      ],
+      "age": 22,
+      "verified": false,
+      "photos": [
+        "/api/profile-pictures/kavya"
+      ],
+      "bio": "Fort Kochi evenings, salt air, and way too many unfinished novels.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p012",
+      "name": "Kunal",
+      "place": "Noida, India",
+      "hobbies": [
+        "Football",
+        "Gaming",
+        "Food trails"
+      ],
+      "age": 22,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/kunal"
+      ],
+      "bio": "Weekend 5-a-side, co-op games, and finding the spiciest momos in town.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p013",
+      "name": "Leah",
+      "place": "Singapore",
+      "hobbies": [
+        "Yoga",
+        "Ocean swimming",
+        "Cafe hopping"
+      ],
+      "age": 23,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/leah"
+      ],
+      "bio": "Early morning swims and iced lattes before the day gets busy.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p014",
+      "name": "Lucas",
+      "place": "Berlin, Germany",
+      "hobbies": [
+        "Morning cycling",
+        "Indie gigs",
+        "Photography"
+      ],
+      "age": 25,
+      "verified": false,
+      "photos": [
+        "/api/profile-pictures/lucas"
+      ],
+      "bio": "Biking across town for underground shows and midnight falafel.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p015",
+      "name": "Maya",
+      "place": "Bengaluru, India",
+      "hobbies": [
+        "Cubbon Park walks",
+        "Dogs",
+        "Matcha runs"
+      ],
+      "age": 22,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/maya"
+      ],
+      "bio": "Stopping to pet every dog in Cubbon Park on my way to get matcha.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p016",
+      "name": "Naina",
+      "place": "Dehradun, India",
+      "hobbies": [
+        "Trekking",
+        "Journaling",
+        "Painting"
+      ],
+      "age": 24,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/naina"
+      ],
+      "bio": "Mountain trails, misty mornings, and acrylics on canvas.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p017",
+      "name": "Neil",
+      "place": "Mumbai, India",
+      "hobbies": [
+        "Guitar",
+        "Coding",
+        "Coffee"
+      ],
+      "age": 23,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/neil"
+      ],
+      "bio": "Building side projects by day and noodling on acoustic guitar by night.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p018",
+      "name": "Omar",
+      "place": "Dubai, UAE",
+      "hobbies": [
+        "Formula 1",
+        "Gym",
+        "Road trips"
+      ],
+      "age": 25,
+      "verified": false,
+      "photos": [
+        "/api/profile-pictures/omar"
+      ],
+      "bio": "Never missing a Sunday Grand Prix or a desert sunset drive.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p019",
+      "name": "Pranav",
+      "place": "Coimbatore, India",
+      "hobbies": [
+        "Robotics",
+        "Anime",
+        "Table tennis"
+      ],
+      "age": 21,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/pranav"
+      ],
+      "bio": "Tinkering with hardware, ping-pong rallies, and late-night ramen.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p020",
+      "name": "Priya",
+      "place": "Chennai, India",
+      "hobbies": [
+        "Singing",
+        "Cooking",
+        "Beach walks"
+      ],
+      "age": 22,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/priya"
+      ],
+      "bio": "Breezy Besant Nagar walks and trying out new South Indian recipes.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p021",
+      "name": "Riya K",
+      "place": "Gurugram, India",
+      "hobbies": [
+        "Dance",
+        "K-dramas",
+        "Fashion"
+      ],
+      "age": 21,
+      "verified": false,
+      "photos": [
+        "/api/profile-pictures/riya_k"
+      ],
+      "bio": "Choreography reels, thrifting fits, and bingeing rom-coms.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p022",
+      "name": "Rohan",
+      "place": "Mumbai, India",
+      "hobbies": [
+        "Trekking",
+        "Football",
+        "Indie music"
+      ],
+      "age": 24,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/rohan"
+      ],
+      "bio": "Monsoon Sahyadri treks and cheering way too loudly during matchday.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p023",
+      "name": "Ryan",
+      "place": "San Francisco, USA",
+      "hobbies": [
+        "Hiking",
+        "Coffee brewing",
+        "Board games"
+      ],
+      "age": 25,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/ryan"
+      ],
+      "bio": "Foggy coastal hikes, Catan nights, and dialing in espresso shots.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p024",
+      "name": "Samir",
+      "place": "Ahmedabad, India",
+      "hobbies": [
+        "Cricket",
+        "Trying new food",
+        "Road trips"
+      ],
+      "age": 23,
+      "verified": false,
+      "photos": [
+        "/api/profile-pictures/samir"
+      ],
+      "bio": "Always down for highway chai stops and late-night box cricket.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p025",
+      "name": "Sana",
+      "place": "Lucknow, India",
+      "hobbies": [
+        "Poetry",
+        "Theatre",
+        "Tea tasting"
+      ],
+      "age": 22,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/sana"
+      ],
+      "bio": "Open-mic poetry nights, old Urdu couplets, and kulhad chai.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p026",
+      "name": "Siddharth",
+      "place": "Varanasi, India",
+      "hobbies": [
+        "Tabla",
+        "History walks",
+        "Photography"
+      ],
+      "age": 24,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/siddharth"
+      ],
+      "bio": "Sunrise boat rides, classical rhythms, and stories hidden in old alleys.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p027",
+      "name": "Tara",
+      "place": "Kolkata, India",
+      "hobbies": [
+        "Reading",
+        "Baking",
+        "Documentaries"
+      ],
+      "age": 24,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/tara"
+      ],
+      "bio": "Park Street bookshops, cinnamon rolls, and rainy-day documentaries.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    },
+    {
+      "id": "p028",
+      "name": "Varun",
+      "place": "Mysuru, India",
+      "hobbies": [
+        "Marathons",
+        "Personal finance",
+        "Cooking"
+      ],
+      "age": 26,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/varun"
+      ],
+      "bio": "Training for my next half-marathon and perfecting homemade pasta.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p029",
+      "name": "Vikram",
+      "place": "Delhi, India",
+      "hobbies": [
+        "Gym",
+        "Esports",
+        "Memes"
+      ],
+      "age": 23,
+      "verified": false,
+      "photos": [
+        "/api/profile-pictures/vikram"
+      ],
+      "bio": "Heavy lifts, ranked queues, and sending memes at 2 AM.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": false
+    },
+    {
+      "id": "p030",
+      "name": "Zoya",
+      "place": "Srinagar, India",
+      "hobbies": [
+        "Landscape photography",
+        "Poetry",
+        "Nature walks"
+      ],
+      "age": 22,
+      "verified": true,
+      "photos": [
+        "/api/profile-pictures/zoya"
+      ],
+      "bio": "Chasing autumn chinar leaves with a camera and a thermos of kahwa.",
+      "data_origin": "local_profile_pictures",
+      "likedYou": true
+    }
+  ]
+}
